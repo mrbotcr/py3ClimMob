@@ -13,6 +13,8 @@ class BinaryField(Field):
         )
 
     def check_binary(self, body: dict):
+        if not self.required and self.key not in body:
+            return FieldValidation.SUCCESS
         value = body.get(self.key)
         if str(value) in ["0", "1"]:
             return FieldValidation.SUCCESS
