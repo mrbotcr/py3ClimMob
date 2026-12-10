@@ -1,6 +1,6 @@
 FROM ubuntu:22.04
 
-MAINTAINER MrBot Software Solutions
+LABEL maintainer="MrBot Software Solutions"
 ENV CR=America/Costa_Rica
 ENV DEBIAN_FRONTEND noninteractive
 RUN ln -snf /usr/share/zoneinfo/$CR /etc/localtime && echo $CR > /etc/timezone
@@ -25,18 +25,19 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 ENV PATH="/root/.cargo/bin:${PATH}"
 
 # Firefox
-RUN apt-get install -y libdbus-glib-1-2 libgtk2.0-0
+RUN apt-get install -y libdbus-glib-1-2 libgtk2.0-0 libgtk-3-0 libasound2 libx11-xcb1 xz-utils
 
-RUN wget -O ~/Firefox.tar.bz2 "https://download.mozilla.org/?product=firefox-latest&os=linux64"
-RUN tar xjf ~/Firefox.tar.bz2 -C /opt/
+# Firefox is now distributed as .tar.xz
+RUN wget -O ~/Firefox.tar.xz "https://download.mozilla.org/?product=firefox-latest&os=linux64"
+RUN tar xJf ~/Firefox.tar.xz -C /opt/ && rm ~/Firefox.tar.xz
 
 RUN ln -s /opt/firefox/firefox /usr/bin/
 
 #RUN echo "export MOZ_HEADLESS=1" >> /etc/bash.bashrc
 
 # MySQL Shell
-RUN wget https://dev.mysql.com/get/mysql-apt-config_0.8.29-1_all.deb
-RUN DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC dpkg -i ./mysql-apt-config_0.8.29-1_all.deb
+RUN wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb
+RUN DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC dpkg -i ./mysql-apt-config_0.8.36-1_all.deb
 
 RUN apt-get update
 
@@ -150,21 +151,19 @@ RUN Rscript /root/R_packages_installation/caret.R
 
 RUN Rscript /root/R_packages_installation/climatrends.R && Rscript /root/R_packages_installation/ClimMobTools.R && Rscript /root/R_packages_installation/PlackettLuce.R
 
-RUN Rscript /root/R_packages_installation/ggparty.R  && Rscript /root/R_packages_installation/ggplot2.R && Rscript /root/R_packages_installation/gosset.R && Rscript /root/R_packages_installation/gridExtra.R
+RUN Rscript /root/R_packages_installation/ggparty.R  && Rscript /root/R_packages_installation/ggplot2.R && Rscript /root/R_packages_installation/gosset.R
 
-RUN Rscript /root/R_packages_installation/gtools.R && Rscript /root/R_packages_installation/igraph.R && Rscript /root/R_packages_installation/janitor.R && Rscript /root/R_packages_installation/jsonlite.R
+RUN Rscript /root/R_packages_installation/gtools.R && Rscript /root/R_packages_installation/igraph.R && Rscript /root/R_packages_installation/jsonlite.R
 
-RUN Rscript /root/R_packages_installation/knitr.R && Rscript /root/R_packages_installation/leaflet.R && Rscript /root/R_packages_installation/mapview.R && Rscript /root/R_packages_installation/multcompView.R
+RUN Rscript /root/R_packages_installation/knitr.R && Rscript /root/R_packages_installation/multcompView.R
 
 RUN Rscript /root/R_packages_installation/nasapower.R && Rscript /root/R_packages_installation/partykit.R && Rscript /root/R_packages_installation/patchwork.R && Rscript /root/R_packages_installation/remotes.R
 
-RUN Rscript /root/R_packages_installation/plotrix.R && Rscript /root/R_packages_installation/pls.R && Rscript /root/R_packages_installation/png.R && Rscript /root/R_packages_installation/psychotools.R
+RUN Rscript /root/R_packages_installation/psychotools.R && Rscript /root/R_packages_installation/lme4.R
 
-RUN Rscript /root/R_packages_installation/qvcalc.R && Rscript /root/R_packages_installation/rmarkdown.R && Rscript /root/R_packages_installation/lubridate.R && Rscript /root/R_packages_installation/ggchicklet.R && Rscript /root/R_packages_installation/phantomjs.R
+RUN Rscript /root/R_packages_installation/qvcalc.R && Rscript /root/R_packages_installation/rmarkdown.R && Rscript /root/R_packages_installation/lubridate.R && Rscript /root/R_packages_installation/sf.R && Rscript /root/R_packages_installation/geodata.R && Rscript /root/R_packages_installation/ggspatial.R
 
 RUN Rscript /root/R_packages_installation/check_R_libraries.R
-
-#RUN Rscript /opt/new_r_code/modules/00_check_packages.R
 
 
 
