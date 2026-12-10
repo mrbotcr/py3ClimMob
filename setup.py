@@ -192,7 +192,7 @@ tests_require = [
 
 setup(
     name="climmob",
-    version="3.9.5",
+    version="3.9.5.1",
     description="Climmob",
     long_description=README + "\n\n" + CHANGES,
     classifiers=[
