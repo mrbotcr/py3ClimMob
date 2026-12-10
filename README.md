@@ -43,7 +43,7 @@ ClimMob is a Web-based App created using Python, MySQL, [R](https://github.com/A
 
 ### Releases
 
-The current stable release is 3.9.5.1 and it is available [here](https://github.com/mrbotcr/py3ClimMob/tree/stable-3.9.5)
+The current stable release is 3.9.5.1 and it is available [here](https://github.com/mrbotcr/py3ClimMob/tree/stable-3.9.5.1)
 
 The database signature for stable 3.9.5.1 is 0e207d9b2dab
 
