@@ -223,7 +223,7 @@ def get_version():
     This returns the version of ClimMob
     :return: The version of ClimMob
     """
-    return "3.9.3 (20260417)"
+    return "3.9.5 (20260619)"
 
 
 @core_helper

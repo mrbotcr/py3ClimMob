@@ -30,6 +30,8 @@ from climmob.processes import (
     updateCreatePackages,
     deleteProjectPackages,
     update_project_status,
+    clean_registry_error_logs,
+    delete_anonymized_values_by_form_id,
 )
 from climmob.processes.odk.api import storeJSONInMySQL, review_multimedia_content
 from climmob.products import stopTasksByProcess
@@ -37,6 +39,8 @@ from climmob.products.randomization.randomization import create_randomization
 from climmob.views.classes import apiView
 from climmob.views.project_combinations import createSettings
 from climmob.views.project_combinations import startTheRegistry
+from climmob.views.validators.ProjectExistsValidator import ProjectExistsValidator
+from climmob.views.validators.project import ProjectOpenValidator
 
 
 class ReadProjectCombinationsView(apiView):
@@ -183,6 +187,8 @@ class ReadProjectCombinationsView(apiView):
 
 
 class SetUsableCombinationsView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
 
         if self.request.method == "POST":
@@ -472,6 +478,8 @@ class SetAvailabilityCombinationView(apiView):
 
 
 class CreatePackagesView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
         def myconverter(o):
             if isinstance(o, datetime.datetime):
@@ -643,6 +651,8 @@ class CreatePackagesView(apiView):
 
 
 class CreateProjectRegistryView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
 
         if self.request.method == "POST":
@@ -793,6 +803,8 @@ class CreateProjectRegistryView(apiView):
 
 
 class CancelRegistryApiView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
 
         if self.request.method == "POST":
@@ -844,12 +856,17 @@ class CancelRegistryApiView(apiView):
                             )
 
                             update_project_status(activeProjectId, 1, self.request)
-
+                            clean_registry_error_logs(self.request, activeProjectId)
                             stopTasksByProcess(
                                 self.request,
                                 activeProjectId,
                             )
-
+                            schema = (
+                                dataworking["user_owner"]
+                                + "_"
+                                + dataworking["project_cod"]
+                            )
+                            delete_anonymized_values_by_form_id(schema, "-")
                             response = Response(
                                 status=200, body=self._("Cancel registration.")
                             )
@@ -882,6 +899,8 @@ class CancelRegistryApiView(apiView):
 
 
 class CloseRegistryApiView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
 
         if self.request.method == "POST":
@@ -1056,6 +1075,8 @@ class ReadRegistryStructureView(apiView):
 
 
 class PushJsonToRegistryView(apiView):
+    validators = (ProjectExistsValidator, ProjectOpenValidator)
+
     def processView(self):
 
         if self.request.method == "POST":
@@ -1285,7 +1306,8 @@ def ApiRegistrationPushProcess(self, structure, dataworking, activeProjectId):
                                 f = open(pathfinal, "w")
                                 f.write(json.dumps(_json))
                                 f.close()
-                                storeJSONInMySQL(
+
+                                success, msg = storeJSONInMySQL(
                                     self.user.login,
                                     "REG",
                                     dataworking["user_owner"],
@@ -1296,6 +1318,16 @@ def ApiRegistrationPushProcess(self, structure, dataworking, activeProjectId):
                                     self.request,
                                     activeProjectId,
                                 )
+
+                                if not success:
+                                    response = Response(
+                                        status=401,
+                                        body=self._(
+                                            "The data could not be registered. ERROR: "
+                                            + msg
+                                        ),
+                                    )
+                                    return response
 
                                 logFile = pathfinal.replace(".json", ".log")
                                 if os.path.exists(logFile):
