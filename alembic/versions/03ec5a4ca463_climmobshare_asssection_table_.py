@@ -5,6 +5,7 @@ Revises: ff292d2df278
 Create Date: 2021-08-10 10:32:30.819358
 
 """
+
 from alembic import op
 
 # revision identifiers, used by Alembic.

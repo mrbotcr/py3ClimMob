@@ -1,7 +1,7 @@
 """
 This files configure host application
 
-This code is based on CKAN 
+This code is based on CKAN
 :Copyright (C) 2007 Open Knowledge Foundation
 :license: AGPL V3, see LICENSE for more details.
 
@@ -26,7 +26,6 @@ from climmob.config.mainresources import createResources
 from climmob.config.routes import loadRoutes
 from climmob.models import addColumnToSchema, add_modules_to_schema
 from climmob.products.climmob_products import register_products
-
 
 # This function return the address of a static URL.
 # It substitutes request.static_url because

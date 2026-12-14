@@ -335,9 +335,9 @@ class TestOdkView(unittest.TestCase):
         self.assertEqual(self.view.authHeader, expected_auth_header)
 
     def test_getAuthDict_with_auth_header_format(self):
-        self.request.headers[
-            "Authorization"
-        ] = 'Digest username="user", realm="realm_value", nonce="nonce=extra", uri="/", response="response", qop="auth", nc="00000001", cnonce="cnonce"'
+        self.request.headers["Authorization"] = (
+            'Digest username="user", realm="realm_value", nonce="nonce=extra", uri="/", response="response", qop="auth", nc="00000001", cnonce="cnonce"'
+        )
         self.view.getAuthDict()
         expected_auth_header = {
             "Digest username": "user",
@@ -376,9 +376,9 @@ class TestOdkView(unittest.TestCase):
             ]
         )
         expected_response = md5(authLine.encode()).hexdigest()
-        self.view.authHeader[
-            "response"
-        ] = expected_response  # Simulate correct response
+        self.view.authHeader["response"] = (
+            expected_response  # Simulate correct response
+        )
 
         result = self.view.authorize(correct_password)
         self.assertTrue(result)
@@ -438,9 +438,9 @@ class TestOdkView(unittest.TestCase):
             ]
         )
         expected_response = md5(authLine.encode()).hexdigest()
-        self.view.authHeader[
-            "response"
-        ] = expected_response  # Simulate correct response
+        self.view.authHeader["response"] = (
+            expected_response  # Simulate correct response
+        )
 
         result = self.view.authorize(correct_password)
         self.assertTrue(result)

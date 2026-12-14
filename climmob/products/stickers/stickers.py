@@ -4,6 +4,7 @@ from climmob.products.climmob_products import (
 )
 from climmob.products.stickers.celerytasks import createStickerDocument
 
+
 # This function has been declated in climmob.plugins.interfaces.IPackage#after_create_packages
 def create_stickers_document(locale, request, user, project, packages):
     # We create the plugin directory if it does not exists and return it

@@ -5,6 +5,7 @@ Revises: 5dade0633cee
 Create Date: 2020-02-25 13:10:20.636855
 
 """
+
 from alembic import op
 
 # revision identifiers, used by Alembic.

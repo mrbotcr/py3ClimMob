@@ -5,6 +5,7 @@ Revises: 23d2f8154412
 Create Date: 2023-07-27 15:49:50.347436
 
 """
+
 from alembic import op
 from sqlalchemy import String, Integer
 from sqlalchemy.sql import table, column

@@ -427,9 +427,9 @@ class CreateProjectView(apiView):
                             )
                             return response
 
-                        dataworking[
-                            "project_registration_and_analysis"
-                        ] = location_unit_of_analysis["registration_and_analysis"]
+                        dataworking["project_registration_and_analysis"] = (
+                            location_unit_of_analysis["registration_and_analysis"]
+                        )
 
                         if not isinstance(dataworking["project_objectives"], list):
                             response = Response(
@@ -611,9 +611,9 @@ class CreateProjectView(apiView):
                                                                 ] = 1
 
                                                             langInfo["lang_code"] = lang
-                                                            langInfo[
-                                                                "project_id"
-                                                            ] = idormessage
+                                                            langInfo["project_id"] = (
+                                                                idormessage
+                                                            )
 
                                                             (
                                                                 apl,
@@ -626,9 +626,9 @@ class CreateProjectView(apiView):
                                                     "project_clone"
                                                     in dataworking.keys()
                                                 ):
-                                                    dataworking[
-                                                        "slt_project_cod"
-                                                    ] = dataworking["project_clone"]
+                                                    dataworking["slt_project_cod"] = (
+                                                        dataworking["project_clone"]
+                                                    )
 
                                                     projectId = getTheProjectIdForOwner(
                                                         self.user.login,
@@ -959,11 +959,11 @@ class UpdateProjectView(apiView):
                                     )
                                     return response
 
-                                dataworking[
-                                    "project_registration_and_analysis"
-                                ] = location_unit_of_analysis[
-                                    "registration_and_analysis"
-                                ]
+                                dataworking["project_registration_and_analysis"] = (
+                                    location_unit_of_analysis[
+                                        "registration_and_analysis"
+                                    ]
+                                )
 
                                 if not isinstance(
                                     dataworking["project_objectives"], list

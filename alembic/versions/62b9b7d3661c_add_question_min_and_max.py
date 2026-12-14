@@ -5,6 +5,7 @@ Revises: 4902d1329fa9
 Create Date: 2025-05-16 11:22:23.270993
 
 """
+
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import mysql
@@ -100,22 +101,14 @@ def downgrade():
     conn = op.get_bind()
 
     # Delete from child table first to avoid FK constraint errors
-    conn.execute(
-        sa.text(
-            """
+    conn.execute(sa.text("""
         DELETE FROM i18n_general_phrases
         WHERE phrase_id IN (38, 39, 40)
-    """
-        )
-    )
+    """))
 
-    conn.execute(
-        sa.text(
-            """
+    conn.execute(sa.text("""
         DELETE FROM general_phrases
         WHERE phrase_id IN (38, 39, 40)
-    """
-        )
-    )
+    """))
 
     # ### end Alembic commands ###

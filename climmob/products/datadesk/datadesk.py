@@ -4,6 +4,7 @@ from climmob.products.climmob_products import (
 )
 from climmob.products.datadesk.celerytasks import createDataDesk
 
+
 # This function has been declated in climmob.plugins.interfaces.IPackage#after_create_packages
 def create_data_desk(request, user, project, data, name):
     # We create the plugin directory if it does not exists and return it
