@@ -245,9 +245,9 @@ def create_project_function(dataworking, error_summary, self):
                         )
                     )
 
-                    dataworking[
-                        "project_registration_and_analysis"
-                    ] = location_unit_of_analysis["registration_and_analysis"]
+                    dataworking["project_registration_and_analysis"] = (
+                        location_unit_of_analysis["registration_and_analysis"]
+                    )
 
                     if "usingTemplate" in dataworking.keys():
                         if dataworking["usingTemplate"] != "":
@@ -615,11 +615,11 @@ class ModifyProjectView(privateView):
                                         data["project_unit_of_analysis"],
                                     )
                                 )
-                                data[
-                                    "project_registration_and_analysis"
-                                ] = location_unit_of_analysis[
-                                    "registration_and_analysis"
-                                ]
+                                data["project_registration_and_analysis"] = (
+                                    location_unit_of_analysis[
+                                        "registration_and_analysis"
+                                    ]
+                                )
                             else:
                                 data["project_registration_and_analysis"] = cdata[
                                     "project_registration_and_analysis"

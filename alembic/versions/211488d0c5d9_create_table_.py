@@ -5,6 +5,7 @@ Revises: d30d9bf7cd9e
 Create Date: 2024-12-06 14:26:07.629658
 
 """
+
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy import Integer

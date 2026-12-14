@@ -142,9 +142,9 @@ class CreateQuestionView(apiView):
             dataworking["question_alwaysinasse"] = 0
 
         if "question_requiredvalue" not in dataworking.keys():
-            dataworking[
-                "question_requiredvalue"
-            ] = 0  # code inaccessible to the test, since it is mandatory
+            dataworking["question_requiredvalue"] = (
+                0  # code inaccessible to the test, since it is mandatory
+            )
 
         if "question_unit" not in dataworking.keys():
             dataworking["question_unit"] = ""

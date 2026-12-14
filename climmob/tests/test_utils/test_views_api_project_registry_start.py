@@ -3203,12 +3203,10 @@ class TestApiRegistrationPushProcess(unittest.TestCase):
 
         log_path = os.path.join(json_dir, "12345678.log")
         with open(log_path, "w") as f:
-            f.write(
-                """<?xml version="1.0"?>
+            f.write("""<?xml version="1.0"?>
             <log>
                 <error Error="Simulated system failure"/>
-            </log>"""
-            )
+            </log>""")
         response = ApiRegistrationPushProcess(
             self.fake_self, structure, dataworking, activeProjectId=1
         )

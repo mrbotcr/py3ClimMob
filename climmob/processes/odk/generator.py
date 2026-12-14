@@ -1016,9 +1016,9 @@ class ODKExcelFile(object):
                         language["lang_name"], language["lang_code"]
                     ),
                 )
-                dictOfColumns[
-                    "constraint_message_{}".format(language["lang_code"])
-                ] = columnsCount
+                dictOfColumns["constraint_message_{}".format(language["lang_code"])] = (
+                    columnsCount
+                )
                 columnsCount += 1
             columnsCount -= 1
         else:
@@ -1038,9 +1038,9 @@ class ODKExcelFile(object):
                         language["lang_name"], language["lang_code"]
                     ),
                 )
-                dictOfColumns[
-                    "required_message_{}".format(language["lang_code"])
-                ] = columnsCount
+                dictOfColumns["required_message_{}".format(language["lang_code"])] = (
+                    columnsCount
+                )
                 columnsCount += 1
             columnsCount -= 1
         else:
@@ -1087,9 +1087,9 @@ class ODKExcelFile(object):
                         language["lang_name"], language["lang_code"]
                     ),
                 )
-                dictOfColumnsChoices[
-                    "label_{}".format(language["lang_code"])
-                ] = columnsCountChoices
+                dictOfColumnsChoices["label_{}".format(language["lang_code"])] = (
+                    columnsCountChoices
+                )
                 columnsCountChoices += 1
             columnsCountChoices -= 1
         else:

@@ -5,6 +5,7 @@ Revises: 03e0cf2a2675
 Create Date: 2022-09-21 13:23:26.982159
 
 """
+
 from alembic import op
 from sqlalchemy.orm.session import Session
 

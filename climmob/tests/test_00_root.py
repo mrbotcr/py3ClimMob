@@ -3,7 +3,6 @@ import json
 import os
 import unittest
 
-
 """
 This testing module test all routes. It launch start the server and test all the routes and processes
 We allocated all in one massive test because separating them in different test functions load 

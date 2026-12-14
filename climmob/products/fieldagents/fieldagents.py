@@ -4,6 +4,7 @@ from climmob.products.climmob_products import (
 )
 from climmob.products.fieldagents.celerytasks import createFieldAgentsReport
 
+
 # This function has been declated in climmob.plugins.interfaces.IPackage#after_create_packages
 def create_fieldagents_report(
     locale, request, userOwner, projectCode, projectId, fieldagents, projectDetails

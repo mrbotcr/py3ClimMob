@@ -305,6 +305,7 @@ from climmob.views.test import test_view, sentry_debug_view
 
 route_list = []
 
+
 # This function append or overrides the routes to the main list
 def appendToRoutes(routeList):
     for new_route in routeList:

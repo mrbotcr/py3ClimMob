@@ -1162,12 +1162,10 @@ class TestApiAssessmentPushProcess(unittest.TestCase):
 
         log_path = os.path.join(json_dir, f"{unique_id}.log")
         with open(log_path, "w") as f:
-            f.write(
-                """<?xml version="1.0"?>
+            f.write("""<?xml version="1.0"?>
                 <log>
                     <error Error="Simulated system failure"/>
-                </log>"""
-            )
+                </log>""")
 
         response = ApiAssessmentPushProcess(
             self.fake_self, structure, dataworking, activeProjectId=1

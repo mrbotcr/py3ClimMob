@@ -427,7 +427,6 @@ class IpackagesWithTechnologiesExtension(Interface):
     def create_qr_packages_with_technologies(
         self, request, locale, userOwner, projectId, projectCod, options, packages
     ):
-
         """ """
 
 
@@ -447,7 +446,6 @@ class IUpload(Interface):
     def create_Excel_template_for_upload_data(
         self, request, userOwner, projectId, projectCod, assCod=None
     ):
-
         """ """
 
 
@@ -609,7 +607,6 @@ class IProject(Interface):
         """
 
     def get_extra_information_for_data_exchange(self, request, project_data):
-
         """ """
 
 
@@ -663,7 +660,6 @@ class IQRPackagesEditable(Interface):
     def create_qr_packages_editable(
         self, request, locale, userOwner, projectId, projectCod, options, packages
     ):
-
         """ """
 
 
@@ -671,7 +667,6 @@ class IObservationCards(Interface):
     def create_observation_cards(
         self, request, locale, userOwner, projectId, projectCod, assCod, questions
     ):
-
         """ """
 
 
@@ -694,13 +689,11 @@ class IAuthenticationPolicy(Interface):
 
 class IProjectTechnologies(Interface):
     def filter_technologies_by_crop_taxonomy_server(self, request, projectId, query):
-
         """ """
 
 
 class IProjectTechnologyOptions(Interface):
     def filter_technology_options_by_server(self, request, projectId, query):
-
         """ """
 
 
@@ -717,7 +710,6 @@ class IExplanationKit(Interface):
         packages,
         listOfLabels,
     ):
-
         """ """
 
 
@@ -726,7 +718,6 @@ class IAssessments(Interface):
         """"""
 
     def add_event_descriptions(self, request, projectId, assessments):
-
         """ """
 
 
@@ -734,11 +725,9 @@ class IProjectRegistry(Interface):
     def add_filters_to_get_ranking_questions_with_accession_in_registry(
         self, request, registrationAndAnalysis, projectId, assessmentCode=None
     ):
-
         """"""
 
 
 class IUserFlow(Interface):
     def register_user_flow(self, user, request):
-
         """ """

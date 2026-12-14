@@ -50,7 +50,6 @@ __all__ = [
 from climmob.models.climmobv4 import AnonymizationParameter
 from climmob.processes.db.anonymization_params import save_anonymization_params
 
-
 log = logging.getLogger(__name__)
 
 

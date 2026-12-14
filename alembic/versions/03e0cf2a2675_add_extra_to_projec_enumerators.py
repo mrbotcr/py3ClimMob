@@ -5,6 +5,7 @@ Revises: fab613014586
 Create Date: 2022-09-21 10:08:08.324690
 
 """
+
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import mysql

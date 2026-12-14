@@ -5,6 +5,7 @@ Revises: 8f782ab34aea
 Create Date: 2020-02-25 11:36:10.712488
 
 """
+
 import sqlalchemy as sa
 
 from alembic import op
