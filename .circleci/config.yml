@@ -136,7 +136,7 @@ commands:
 executors:
   docker-executor:
     docker:
-      - image: mrbotcr/climmob_base:20240105
+      - image: mrbotcr/climmob_base:20261209
         auth:
           username: $DOCKERHUB_USER
           password: $DOCKERHUB_PASS
