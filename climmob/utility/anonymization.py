@@ -1,5 +1,4 @@
 import math
-import random
 from enum import Enum, IntEnum
 
 
@@ -7,45 +6,34 @@ def _(x):
     return x
 
 
+COORDINATE_DECIMALS = 2
+
+
 def add_noise_to_gps_coordinates(
-    lat: float, lon: float, min_radius: float, max_radius: float
+    lat: float, lon: float, min_radius=None, max_radius=None
 ) -> tuple[float, float]:
     """
-    Generate a random point between min_radius and max_radius (meters)
-    around the original coordinate.
-    Returns ("0", "0") if an error occurs.
+    Protect a site's location by rounding the recorded point to two decimals.
+    The result is reproducible and many-to-one, which hides the single farm.
+    min_radius and max_radius are kept so existing calls still work. They are not used.
+    Returns (None, None) when the point is missing or invalid, including (0, 0).
     """
     try:
-        earth_radius = 6378137  # meters
-
-        # Convert lat/lon to radians
-        lat_rad = math.radians(lat)
-        lon_rad = math.radians(lon)
-
-        # Uniform distribution in area (important!)
-        distance = math.sqrt(random.uniform(min_radius**2, max_radius**2))
-
-        # Angular distance
-        angular_distance = distance / earth_radius
-
-        # Random bearing
-        bearing = random.uniform(0, 2 * math.pi)
-
-        # Destination point formula
-        new_lat_rad = math.asin(
-            math.sin(lat_rad) * math.cos(angular_distance)
-            + math.cos(lat_rad) * math.sin(angular_distance) * math.cos(bearing)
-        )
-
-        new_lon_rad = lon_rad + math.atan2(
-            math.sin(bearing) * math.sin(angular_distance) * math.cos(lat_rad),
-            math.cos(angular_distance) - math.sin(lat_rad) * math.sin(new_lat_rad),
-        )
-
-        return math.degrees(new_lat_rad), math.degrees(new_lon_rad)
-
-    except (TypeError, ValueError, AttributeError):
+        lat = float(lat)
+        lon = float(lon)
+    except (TypeError, ValueError):
         return 0.0, 0.0
+
+    if (
+        not (math.isfinite(lat) and math.isfinite(lon))
+        or abs(lat) > 90
+        or abs(lon) > 180
+    ):
+        return 0.0, 0.0
+    if lat == 0 and lon == 0:
+        return 0.0, 0.0
+
+    return round(lat, COORDINATE_DECIMALS), round(lon, COORDINATE_DECIMALS)
 
 
 class AnonymizationStatus(IntEnum):

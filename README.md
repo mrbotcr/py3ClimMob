@@ -192,4 +192,4 @@ The development of ClimMob and the scientific research behind the tricot approac
 
 ## License and copyrights
 
-ClimMob is Copyright 2025, MrBot Software Solutions. The software is released in the terms of GNU Affero General Public License v3.0. The plug-in architecture of ClimMob is based on [PyUtilib Component Architecture](https://pypi.python.org/pypi/PyUtilib) (PCA) which is licensed under BSD, therefore the [code](https://github.com/mrbotcr/py3ClimMob/tree/master/climmob/plugins) that loads and connects plug-ins is licensed under BSD.
+ClimMob is Copyright Bioversity International (IPGRI). The software is released in the terms of GNU Affero General Public License v3.0. The plug-in architecture of ClimMob is based on [PyUtilib Component Architecture](https://pypi.python.org/pypi/PyUtilib) (PCA) which is licensed under BSD, therefore the [code](https://github.com/mrbotcr/py3ClimMob/tree/master/climmob/plugins) that loads and connects plug-ins is licensed under BSD.
