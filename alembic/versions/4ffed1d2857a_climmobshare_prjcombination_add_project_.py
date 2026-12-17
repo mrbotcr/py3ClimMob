@@ -5,6 +5,7 @@ Revises: 2f5506c68d26
 Create Date: 2021-08-03 15:55:58.683745
 
 """
+
 import sqlalchemy as sa
 from sqlalchemy.orm.session import Session
 

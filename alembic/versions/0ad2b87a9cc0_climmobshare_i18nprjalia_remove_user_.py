@@ -5,6 +5,7 @@ Revises: 3b36edef8007
 Create Date: 2021-08-18 14:58:09.764735
 
 """
+
 import sqlalchemy as sa
 from sqlalchemy.dialects import mysql
 

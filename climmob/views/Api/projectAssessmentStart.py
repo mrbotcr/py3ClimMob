@@ -128,7 +128,10 @@ class CreateProjectAssessmentView(apiView):
                             languages = projectDetails["languages"]
                             if languages:
                                 for lang in languages:
-                                    (data, finalCloseQst,) = getDataFormPreview(
+                                    (
+                                        data,
+                                        finalCloseQst,
+                                    ) = getDataFormPreview(
                                         self,
                                         dataworking["user_owner"],
                                         activeProjectId,
@@ -140,7 +143,10 @@ class CreateProjectAssessmentView(apiView):
 
                                 dataPreviewInMultipleLanguages = languages
                             else:
-                                (data, finalCloseQst,) = getDataFormPreview(
+                                (
+                                    data,
+                                    finalCloseQst,
+                                ) = getDataFormPreview(
                                     self,
                                     dataworking["user_owner"],
                                     activeProjectId,

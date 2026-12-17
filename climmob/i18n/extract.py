@@ -11,6 +11,7 @@ jinja_extensions = """
                     climmob.config.jinja_extensions.extendThis,
                    """
 
+
 # This function take badly formatted html with strings etc and make it beautiful
 # generally remove surlus whitespace and kill \n this will break <code><pre>
 # tags but they should not be being translated '''

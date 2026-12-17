@@ -1,10 +1,11 @@
 """Initial Commit
 
 Revision ID: 1d27a4cea25d
-Revises: 
+Revises:
 Create Date: 2019-10-02 14:42:55.998138
 
 """
+
 import sqlalchemy as sa
 
 from alembic import op

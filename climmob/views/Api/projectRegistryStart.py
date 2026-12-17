@@ -101,7 +101,11 @@ class ReadProjectCombinationsView(apiView):
                                 dataworking["project_cod"],
                                 self.request,
                             )
-                            techs, ncombs, combs, = getCombinations(
+                            (
+                                techs,
+                                ncombs,
+                                combs,
+                            ) = getCombinations(
                                 activeProjectId,
                                 self.request,
                             )

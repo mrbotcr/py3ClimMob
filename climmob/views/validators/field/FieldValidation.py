@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 # This function is just for detecting the messages for the translation
 def _(x):
     return x

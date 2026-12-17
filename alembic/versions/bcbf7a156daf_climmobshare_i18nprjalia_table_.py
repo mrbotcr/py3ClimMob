@@ -5,6 +5,7 @@ Revises: 8f39e41f9fed
 Create Date: 2021-08-10 14:35:16.074531
 
 """
+
 from alembic import op
 
 # revision identifiers, used by Alembic.

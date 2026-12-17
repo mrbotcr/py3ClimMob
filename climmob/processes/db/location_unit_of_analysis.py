@@ -83,10 +83,10 @@ def get_location_unit_of_analysis_by_pluoa_id(request, pluoa_id):
         result["project_location"] = get_location_by_id_with_details(
             request, result["plocation_id"]
         )
-        result[
-            "unit_of_analysis"
-        ] = get_unit_of_analysis_by_unit_of_analysis_id_details(
-            request, result["puoa_id"]
+        result["unit_of_analysis"] = (
+            get_unit_of_analysis_by_unit_of_analysis_id_details(
+                request, result["puoa_id"]
+            )
         )
 
     return result

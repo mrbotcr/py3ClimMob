@@ -15,9 +15,10 @@ from climmob.processes import (
 )
 from climmob.products.analysisdata.analysisdata import create_raw_data
 from climmob.utility import AnonymizationStatus
+from climmob.utility.project import ProjectAdmin
 from climmob.views.classes import apiView
 from climmob.views.project_analysis import processToGenerateTheReport
-from climmob.views.validators import TextField
+from climmob.views.validators import TextField, BinaryField
 from climmob.views.validators.ProjectExistsValidator import ProjectExistsValidator
 from climmob.views.validators.project import HasAccessToProjectValidator
 
@@ -27,9 +28,35 @@ class ReadDataOfProjectViewApi(apiView):
     valid_fields = (
         TextField("project_cod"),
         TextField("user_owner"),
+        BinaryField("anonymize", required=False),
     )
 
     def get(self):
+        # Anonymized data is the default. Only admin users may ask for raw data
+        # by sending "anonymize": 0.
+        anonymize = str(self.context.body.get("anonymize", 1)) == "1"
+
+        if not anonymize:
+            if self.user.admin != ProjectAdmin.YES.value:
+                return Response(
+                    status=403,
+                    body=self._(
+                        "Only administrators can download the raw data. Non-admin users can only download shareable data."
+                    ),
+                )
+            return Response(
+                status="200",
+                body=json.dumps(
+                    getJSONResult(
+                        self.context.body["user_owner"],
+                        self.context.active_project_id,
+                        self.context.body["project_cod"],
+                        self.request,
+                        anonymize=False,
+                    )
+                ),
+            )
+
         if project_needs_to_start_anonymization(
             self.context.active_project_id, self.request
         ):
