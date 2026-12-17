@@ -3,7 +3,7 @@ import os
 import shutil as sh
 
 from docx.shared import Mm
-from docxtpl import DocxTemplate, InlineImage
+from docform import DocxTemplate, InlineImage
 
 from climmob.config.celery_app import celeryApp
 from climmob.config.celery_class import celeryTask

@@ -45,7 +45,7 @@ requires = [
     "Deprecated",
     "dnspython",
     "docxcompose",
-    "docxtpl",
+    "docform",
     "et-xmlfile",
     "fanstatic",
     "feedparser",
