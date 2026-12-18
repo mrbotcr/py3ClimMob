@@ -1,0 +1,1 @@
+sudo docker build -t mrbotcr/climmob_base:20261218_2404 -f ./climmob_base_24_04.Dockerfile .

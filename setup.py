@@ -104,7 +104,6 @@ requires = [
     "protobuf",
     "py",
     "pycparser",
-    "pycrypto",
     "pycryptodome",
     "pydyf",
     "Pygments",
@@ -192,7 +191,7 @@ tests_require = [
 
 setup(
     name="climmob",
-    version="3.9.5.1",
+    version="3.9.5.3",
     description="Climmob",
     long_description=README + "\n\n" + CHANGES,
     classifiers=[

@@ -1,4 +1,4 @@
-FROM mrbotcr/climmob_base:20261209
+FROM mrbotcr/climmob_base:20261218_2404
 
 MAINTAINER MrBot Software Solutions
 

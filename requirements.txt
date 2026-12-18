@@ -12,7 +12,7 @@ backports.functools-lru-cache==1.6.4
 beautifulsoup4==4.11.1
 billiard==3.6.4.0
 binaryornot==0.4.4
-black==26.5.1
+black==26.10.1
 branca==0.6.0
 Brotli==1.2.1
 cached-property==1.5.2
@@ -37,7 +37,7 @@ cssselect2==0.8.0
 decorator==5.1.1
 defusedxml==0.7.1
 Deprecated==1.2.13
-dnspython==2.6.1
+dnspython==2.9.2
 docxcompose==1.4.0
 docxtpl==0.16.4
 et-xmlfile==1.1.0
@@ -88,7 +88,7 @@ PasteDeploy==3.0.1
 pathspec==1.0.3
 patternfork-nosql==3.6
 pdfminer.six==20221105
-Pillow==12.3.0
+Pillow==13.0.0
 plaster==1.1.2
 plaster-pastedeploy==1.0.1
 platformdirs==2.6.2
@@ -100,7 +100,6 @@ prompt-toolkit==3.0.36
 protobuf==7.36.2
 py==1.11.0
 pycparser==2.21
-pycrypto==2.6.1
 pycryptodome==3.19.1
 pydantic==1.10.13
 pydyf==0.11.0
@@ -119,6 +118,7 @@ pyramid-tm==2.5
 pyTelegramBotAPI==4.9.0
 pytest==9.1.1
 pytest-cov==4.0.0
+pytokens==0.4.1
 python-dateutil==2.8.2
 python-docx==0.8.11
 python-editor==1.0.4
@@ -142,7 +142,7 @@ sgmllib3k==1.0.0
 shutilwhich==1.1.0
 six==1.16.0
 sortedcontainers==2.4.0
-soupsieve==2.9.2
+soupsieve==4.0.0
 SQLAlchemy==1.4.46
 SQLAlchemy-Utils==0.39.0
 tempora==5.2.0
